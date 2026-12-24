@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Compiled output
+backend/dist/
+frontend/js/
+
+# Environment variables (contains secrets)
+backend/.env
+.env
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

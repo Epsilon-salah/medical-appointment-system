@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inscription Patient — MediRendez</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="/" class="brand">
+          <span class="brand-mark">+</span>
+          <span>MediRendez</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/">Accueil</a>
+          <a href="/pages/doctors.html">Médecins</a>
+          <a href="/pages/login.html">Connexion</a>
+          <a href="/pages/register.html" class="active btn btn-secondary nav-btn">Inscription</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-page-main">
+      <div class="auth-shell">
+        <aside class="auth-showcase">
+          <div>
+            <p class="eyebrow" style="background: rgba(255,255,255,0.2); color: #fff;">
+              Compte Patient
+            </p>
+            <h2>Réservez vos consultations en quelques clics</h2>
+            <p>
+              Créez votre compte gratuitement pour consulter les spécialistes
+              et gérer tous vos rendez-vous depuis votre espace personnel.
+            </p>
+          </div>
+          <ul class="auth-perks">
+            <li><span class="auth-perk-dot">✓</span> Choix libre du médecin et de l'horaire</li>
+            <li><span class="auth-perk-dot">✓</span> Annulation simple en un clic</li>
+            <li><span class="auth-perk-dot">✓</span> Données protégées par bcrypt &amp; JWT</li>
+          </ul>
+        </aside>
+
+        <section class="auth-card">
+          <h1>Créer un compte patient</h1>
+          <p class="auth-subtitle">
+            Remplissez les informations ci-dessous pour commencer.
+          </p>
+
+          <div id="auth-message" class="alert" role="alert"></div>
+
+          <form id="register-form" novalidate>
+            <div class="form-group">
+              <label for="fullName">Nom complet</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Ex. Sara El Amrani"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="exemple@domaine.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Téléphone</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="0612345678"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Min. 6 caractères"
+                  autocomplete="new-password"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirmation</label>
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  placeholder="Répétez le mot de passe"
+                  autocomplete="new-password"
+                  required
+                />
+              </div>
+            </div>
+
+            <button id="submit-btn" class="btn btn-primary" type="submit">
+              Créer mon compte
+            </button>
+          </form>
+
+          <p class="auth-footer">
+            Vous avez déjà un compte ?
+            <a href="/pages/login.html">Se connecter</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>MediRendez — Plateforme de gestion de rendez-vous médicaux</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediRendez — Plateforme de rendez-vous médicaux</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="/" class="brand">
+          <span class="brand-mark">+</span>
+          <span>MediRendez</span>
+        </a>
+        <nav id="nav-links" class="nav-links">
+          <a href="/" class="active">Accueil</a>
+          <a href="/pages/doctors.html">Médecins</a>
+          <a href="/pages/login.html">Connexion</a>
+          <a href="/pages/register.html" class="btn btn-secondary nav-btn">Inscription</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container landing-main">
+      <section class="hero-panel">
+        <div style="position: relative; z-index: 1;">
+          <p class="eyebrow">Cabinet Médical • Plateforme Santé</p>
+          <h1>Prenez rendez-vous avec votre médecin en toute simplicité</h1>
+          <p class="hero-subtitle">
+            Consultez nos spécialistes, visualisez les créneaux disponibles en temps réel
+            et téléchargez votre confirmation PDF instantanément.
+          </p>
+          <div class="hero-actions">
+            <a href="/pages/doctors.html" class="btn hero-btn-light">
+              Trouver un médecin
+            </a>
+            <a href="/pages/register.html" class="btn hero-btn-glass">
+              Créer un compte patient
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card" aria-hidden="true">
+          <div class="hero-preview-row">
+            <span class="avatar">KB</span>
+            <div style="flex: 1;">
+              <strong>Dr. Karim Benali</strong>
+              <span>Cardiologie • 09:00 - 09:30</span>
+            </div>
+            <span class="status-badge status-ok">Disponible</span>
+          </div>
+          <div class="hero-preview-row">
+            <span class="avatar avatar-lilac">NT</span>
+            <div style="flex: 1;">
+              <strong>Dr. Nadia Tazi</strong>
+              <span>Pédiatrie • 10:00 - 10:30</span>
+            </div>
+            <span class="status-badge badge-completed">Confirmé</span>
+          </div>
+          <div class="hero-preview-row">
+            <span class="avatar avatar-teal">YB</span>
+            <div style="flex: 1;">
+              <strong>Confirmation PDF</strong>
+              <span>Génération instantanée sécurisée</span>
+            </div>
+            <span class="status-badge badge-pending">RDV</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="session-card" class="card session-card" style="display: none;">
+        <div class="status-header">
+          <div>
+            <h2 id="welcome-title">Bienvenue</h2>
+            <p id="welcome-details" class="muted"></p>
+          </div>
+          <div class="status-actions">
+            <button id="logout-btn" class="btn btn-outline btn-small" type="button">
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-grid">
+        <article class="card feature-card">
+          <span class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <h3>Zéro double réservation</h3>
+          <p class="muted">
+            Réservation atomique côté serveur MongoDB garantissant qu'un créneau ne peut jamais être pris deux fois.
+          </p>
+        </article>
+
+        <article class="card feature-card">
+          <span class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <h3>Justificatif PDF officiel</h3>
+          <p class="muted">
+            Après chaque confirmation, téléchargez votre reçu PDF contenant votre code de confirmation unique.
+          </p>
+        </article>
+
+        <article class="card feature-card">
+          <span class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <h3>Espaces sécurisés</h3>
+          <p class="muted">
+            Authentification JWT, mots de passe hachés avec bcrypt et accès strict selon le rôle (Patient, Médecin, Admin).
+          </p>
+        </article>
+      </section>
+
+      <section class="card status-card" aria-live="polite">
+        <div class="status-header">
+          <div>
+            <h2>État de la plateforme</h2>
+            <p id="system-details" class="muted">
+              Connexion au serveur Node.js et à MongoDB...
+            </p>
+          </div>
+          <div class="status-actions">
+            <span id="system-status" class="status-badge status-loading">
+              Vérification...
+            </span>
+            <button id="refresh-status-btn" class="btn btn-outline btn-small" type="button">
+              Actualiser
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>MediRendez — Plateforme moderne de gestion de rendez-vous médicaux</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>

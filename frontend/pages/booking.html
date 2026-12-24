@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Réserver un rendez-vous — MediRendez</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/doctors.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="/" class="brand">
+          <span class="brand-mark">+</span>
+          <span>MediRendez</span>
+        </a>
+        <nav id="nav-links" class="nav-links">
+          <a href="/">Accueil</a>
+          <a href="/pages/doctors.html">Médecins</a>
+          <a href="/pages/login.html">Connexion</a>
+          <a href="/pages/register.html" class="btn btn-secondary nav-btn">Inscription</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <a href="/pages/doctors.html" class="back-link">
+        ← Retour à la liste des médecins
+      </a>
+
+      <div id="booking-message" class="alert" role="alert"></div>
+
+      <section id="confirmation-card" class="card confirmation-banner" style="display: none;"></section>
+
+      <div class="booking-layout">
+        <section id="doctor-summary" class="card detail-card" style="margin-bottom: 0;">
+          <p class="muted">Chargement des informations du médecin...</p>
+        </section>
+
+        <section class="card">
+          <h2 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 4px;">
+            Créneaux horaires disponibles
+          </h2>
+          <p id="slots-subtitle" class="muted" style="margin-bottom: 20px;">
+            Sélectionnez un créneau disponible puis confirmez votre rendez-vous.
+          </p>
+
+          <div id="slots-container"></div>
+
+          <div id="booking-action-bar" class="booking-action-bar" style="display: none;">
+            <p id="selected-slot-label" style="font-weight: 600; font-size: 0.92rem;"></p>
+            <button id="confirm-booking-btn" class="btn btn-primary" type="button">
+              Confirmer le rendez-vous
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>MediRendez — Plateforme de gestion de rendez-vous médicaux</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/booking.js"></script>
+  </body>
+</html>
